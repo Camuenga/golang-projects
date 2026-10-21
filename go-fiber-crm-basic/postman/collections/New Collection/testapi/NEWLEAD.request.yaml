@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:3000/api/v1/lead
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"ID\": 3,\r
+
+    \    \"CreatedAt\": \"0001-01-01T00:00:00Z\",\r
+
+    \    \"UpdatedAt\": \"0001-01-01T00:00:00Z\",\r
+
+    \    \"DeletedAt\": null,\r
+
+    \    \"name\": \"Jonas Tiago\",\r
+
+    \    \"company\": \"Meta\",\r
+
+    \    \"email\": \"tiago@gmail.com\",\r
+
+    \    \"phone\": 932783156\r
+
+    }"
+order: 2806758023424163

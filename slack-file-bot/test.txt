@@ -1,2 +1,20 @@
-Hello Slack!
-This is my first file upload.
+
+// socket 
+int createsocket = socket (ipv4, typesocket, 0);
+
+// addressing socket
+
+sockaddr_in socket_address;
+
+socket_address.sin_family = ipv4;
+socket_address.sin_port = htons(portnumber);
+socket_address.sin_addr.s_addr = INADDR_ANY;
+
+// binding
+
+bind(createsocket,(struct sockaddr*)&socket_address,sizeof(socket_address));
+
+// listen
+
+listen(createsocket,5);
+
