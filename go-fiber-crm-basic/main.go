@@ -9,7 +9,7 @@ import (
 	"gorm.io/gorm"
 	"log"
 )
-
+ 
 func main() {
 	app := fiber.New()
 	initDatabase()
