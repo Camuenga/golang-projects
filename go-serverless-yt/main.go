@@ -2,7 +2,7 @@
 package main
 
 import (
-	"github.com/Camuenga/golang-projects/go-serverless-yt/pkg/handlres"
+	"github.com/Camuenga/golang-projects/go-serverless-yt/pkg/handlers"
 	"github.com/aws/aws-lambda-go/events"
 	"github.com/aws/aws-lambda-go/lambda"
 	"github.com/aws/aws-sdk-go-v2/aws"
