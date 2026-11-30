@@ -39,13 +39,13 @@ func main() {
 func handler(req events.APIGatewayProxyRequest) (*events.APIGatewayProxyResponse, error) {
 	switch req.HTTPMethod {
 	case "GET":
-		return handlres.GETUser(req, tableName, dynaClient)
+		return handlres.GetUser(req, tableName, dynaClient)
 	case "POST":
-		return handlres.CREATEUser(req, tableName, dynaClient)
+		return handlres.CreateUser(req, tableName, dynaClient)
 	case "PUT":
-		return handlres.UPDATEUser(req, tableName, dynaClient)
+		return handlres.UpdateUser(req, tableName, dynaClient)
 	case "DELETE":
-		return handlres.DELETEUser(req, tableName, dynaClient)
+		return handlres.DeleteUser(req, tableName, dynaClient)
 	default:
 		return handlres.UnhandledMethod()
 	}
