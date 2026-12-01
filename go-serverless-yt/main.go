@@ -5,15 +5,16 @@ import (
 	"github.com/Camuenga/golang-projects/go-serverless-yt/pkg/handlers"
 	"github.com/aws/aws-lambda-go/events"
 	"github.com/aws/aws-lambda-go/lambda"
-	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/aws/session"
 	"github.com/aws/aws-sdk-go/service/dynamodb"
 	"github.com/aws/aws-sdk-go/service/dynamodb/dynamodbiface"
+	"log"
 	"os"
 )
 
 const (
-	tableName = "LambdaInGoUser"
+	tableName = "go-serverless-yt"
 )
 
 var (
@@ -28,7 +29,7 @@ func main() {
 	})
 
 	if err != nil {
-		return
+		log.Fatalf("Failed to create AWS session: %v", err)
 	}
 
 	dynaClient = dynamodb.New(awsSession)
@@ -36,17 +37,17 @@ func main() {
 
 }
 
-func handler(req events.APIGatewayProxyRequest) (*events.APIGatewayProxyResponse, error) {
+func handler(req *events.APIGatewayProxyRequest) (*events.APIGatewayProxyResponse, error) {
 	switch req.HTTPMethod {
 	case "GET":
-		return handlres.GetUser(req, tableName, dynaClient)
+		return handlers.GetUser(req, tableName, dynaClient)
 	case "POST":
-		return handlres.CreateUser(req, tableName, dynaClient)
+		return handlers.CreateUser(req, tableName, dynaClient)
 	case "PUT":
-		return handlres.UpdateUser(req, tableName, dynaClient)
+		return handlers.UpdateUser(req, tableName, dynaClient)
 	case "DELETE":
-		return handlres.DeleteUser(req, tableName, dynaClient)
+		return handlers.DeleteUser(req, tableName, dynaClient)
 	default:
-		return handlres.UnhandledMethod()
+		return handlers.UnhanledMethod()
 	}
 }
